@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Abroad Portal</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+        "talkinghead": "https://cdn.jsdelivr.net/npm/@met4citizen/talkinghead@1.8.2/modules/talkinghead.mjs"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="start">
+    <div class="card">
+      <p class="kicker">Study Abroad Portal</p>
+      <h1>Where will you study?</h1>
+      <p>Step through a door to China, Spain or Nigeria. Your guide will show you around and help you think about what you want from the trip.</p>
+      <button id="startBtn">Loading guide…</button>
+      <p class="hint">Desktop: drag to look, click to choose. Headset: press <b>Enter VR</b> after you enter.</p>
+    </div>
+  </div>
+
+  <header id="topbar">
+    <button id="homeBtn" hidden title="Back to the portal (Esc)">⟲ Portal</button>
+    <span id="placeName"></span>
+    <span class="spacer"></span>
+    <button id="muteBtn" title="Mute voice and music">🔊</button>
+    <button id="logBtn" title="Download the session log (JSON)">⬇ log</button>
+  </header>
+
+  <div id="subtitle" hidden></div>
+
+  <aside id="chat">
+    <button class="toggle" title="Show or hide the chat">💬 Talk to your guide</button>
+    <div class="msgs" aria-live="polite"></div>
+    <form autocomplete="off">
+      <input type="text" placeholder="Type a question or a goal…" aria-label="Message to the guide" />
+      <button type="button" class="mic" title="Hold a conversation by voice">🎤</button>
+      <button type="submit" title="Send">➤</button>
+    </form>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
